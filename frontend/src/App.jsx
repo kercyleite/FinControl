@@ -8,6 +8,7 @@ import PaginaProvisoria from './components/PaginaProvisoria.jsx'
 import Login from './pages/Login.jsx'
 import Cadastro from './pages/Cadastro.jsx'
 import Painel from './pages/Painel.jsx'
+import Categorias from './pages/Categorias.jsx'
 import Admin from './pages/Admin.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
 
@@ -24,7 +25,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route element={<RotaUsuario />}>
           <Route path="painel" element={<Painel />} />
-          <Route path="categorias" element={<PaginaProvisoria titulo="Categorias" descricao="Organize seus gastos por categoria.">Cadastro e consulta serão implementados na etapa 6.</PaginaProvisoria>} />
+          <Route path="categorias" element={<Categorias />} />
           <Route path="despesas" element={<PaginaProvisoria titulo="Despesas" descricao="Registre e acompanhe seus gastos.">O cadastro, a consulta, a edição e a exclusão serão implementados na etapa 7.</PaginaProvisoria>} />
           <Route path="orcamentos" element={<PaginaProvisoria titulo="Orçamentos" descricao="Planeje limites mensais por categoria.">O gerenciamento de orçamentos será implementado na etapa 8.</PaginaProvisoria>} />
         </Route>
