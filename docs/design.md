@@ -41,3 +41,9 @@ Revisão estática manual: labels e autocomplete, senha mascarada por padrão co
 ## Etapa 4 — navegação e estados de acesso
 
 Layout mínimo compartilhado, navegação em links com quebra de linha no celular, estado ativo indicado por sublinhado e cor, atalho de teclado para o conteúdo, logout e nome/perfil visíveis. Páginas provisórias com títulos diretos, sem valores fictícios; 404 utiliza o AuthLayout. Guard reutiliza o feedback de carregamento e erro do acesso. A etapa 5 refinará o layout definitivo. Revisão estática manual; a skill instalada não está acessível neste ambiente (tentativa offline sem cache). Revisão em navegador com a skill continua a validar localmente.
+
+## Etapa 5 — layout compartilhado (modo Operate)
+
+Direção: manter a paleta e tipografia da etapa anterior, com menu lateral verde-escuro no desktop e navegação visível em duas colunas no celular (quatro quando houver espaço). O cabeçalho claro mostra nome, perfil e saída. A página ativa possui texto, sublinhado e contraste; o conteúdo usa largura fluida, respiro e títulos claros. Evitar menu escondido, animações, gráficos ou números simulados. Painéis têm estrutura real de navegação e espaços explicitamente marcados como não disponíveis até a etapa 9. As páginas de negócio permanecem provisórias até os respectivos CRUDs.
+
+Componentes: Icone (SVG local decorativo), CabecalhoPagina, EstadoDados, MensagemSucesso e Layout. Estados de consulta separados de mensagens de mutação; resultado vazio não equivale a erro e zero é um indicador válido. Foco visível, link de salto, aria-current do NavLink, alvos de toque de 44px ou mais e quebra de nomes longos. A skill não pôde ser instalada devido à falha DNS do npm; referências públicas consultadas, revisão estática manual e verificação em navegador/skill pendente. Sem mudanças em autenticação, RLS ou regras de negócio.
