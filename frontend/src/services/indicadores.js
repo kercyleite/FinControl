@@ -1,3 +1,4 @@
+import { estadoDaConsulta } from '../components/estadoConsulta.js'
 import { somarCentavos } from './validacaoDespesa.js'
 import { calcularUsoOrcamento, periodoValido } from './validacaoOrcamento.js'
 
@@ -44,7 +45,9 @@ export function validarIndicadoresAdmin(dados) {
 }
 
 export function estadoPainel(consultas, vazio = false) {
-  if (consultas.some(q => q.isError)) return 'erro'
-  if (consultas.some(q => q.isPending)) return 'loading'
-  return vazio ? 'vazio' : 'sucesso'
+  return estadoDaConsulta({
+    isError: consultas.some(q => q.isError),
+    isPending: consultas.some(q => q.isPending),
+    isPaused: consultas.some(q => q.isPending && q.isPaused),
+  }, vazio)
 }

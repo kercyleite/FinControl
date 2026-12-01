@@ -49,7 +49,7 @@ export default function FormularioAuth({ modo }) {
         <label className="flex min-h-10 items-center gap-2 text-sm text-fin-secundario">
           <input type="checkbox" checked={mostrar} onChange={e => setMostrar(e.target.checked)} className="size-5 accent-fin-primaria focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-primaria" /> Mostrar senha
         </label>
-        <button type="submit" className="min-h-12 w-full rounded-md bg-fin-primaria px-4 py-3 font-semibold text-white hover:bg-[#105640] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fin-primaria disabled:bg-[#465b54] disabled:cursor-wait">
+        <button type="submit" className="acao-primaria min-h-12 w-full">
           {enviando ? (cadastro ? 'Cadastrando…' : 'Entrando…') : (cadastro ? 'Criar conta' : 'Entrar')}
         </button>
       </fieldset>

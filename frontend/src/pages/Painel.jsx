@@ -29,15 +29,17 @@ function PainelMensal({ userId, nome }) {
   const resumo = valido && estado === 'sucesso' ? resumirMes({ userId, periodo, categorias: categorias.data, despesas: despesas.data, orcamentos: orcamentos.data }) : null
   function tentarNovamente() { for (const q of consultas) if (q.isError) q.refetch() }
   return <section aria-labelledby="titulo-pagina" className="space-y-6">
-    <CabecalhoPagina titulo="Meu painel" descricao={`Olá, ${nome}. Acompanhe seus gastos e limites mensais.`} acao={<Link to="/despesas" className="inline-flex min-h-11 items-center rounded-md bg-fin-primaria px-4 py-2 font-semibold text-white hover:bg-[#10523f]">Registrar despesa</Link>} />
+    <CabecalhoPagina titulo="Meu painel" descricao={`Olá, ${nome}. Acompanhe seus gastos e limites mensais.`} acao={<Link to="/despesas" className="acao-primaria">Registrar despesa</Link>} />
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div><label htmlFor="periodo-painel" className="block text-sm font-semibold">Mês e ano da consulta</label><input id="periodo-painel" type="month" min="0001-01" max="9999-12" value={periodo} onChange={e => setPeriodo(e.target.value)} className="mt-2 min-h-11 max-w-full rounded-md border border-[#788b82] bg-white px-3 py-2" /></div>
       <button type="button" className={linkClass} onClick={() => setPeriodo(hojeLocal().slice(0, 7))}>Mês atual</button>
     </div>
+    {valido && estado === 'sucesso' && consultas.some(q => q.isPaused) && <p role="status" className="text-sm text-fin-atencao">Sem conexão para atualizar. Exibindo os últimos dados consultados.</p>}
+    {valido && estado === 'sucesso' && consultas.some(q => q.isFetching) && <p role="status" className="text-sm text-fin-secundario">Atualizando resumo…</p>}
     {!valido ? <p role="alert" className="text-sm text-fin-erro">Selecione um mês e ano válidos.</p> :
       <EstadoDados estado={estado} mensagemErro="Não foi possível carregar o resumo mensal completo." tentarNovamente={tentarNovamente}>
         {resumo && <div className="space-y-7">
-          <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <dl className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
             <Indicador titulo="Despesas do mês" valor={formatarCentavos(resumo.totalDespesas)} detalhe={`${resumo.quantidadeDespesas} lançamento(s) em todas as categorias`} />
             <Indicador titulo="Limites planejados" valor={formatarCentavos(resumo.totalLimites)} detalhe={`${resumo.acompanhamentos.length} orçamento(s)`} />
             <Indicador titulo="Saldo dos orçamentos" valor={resumo.saldo === null ? 'Sem limite definido' : formatarSaldo(resumo.saldo)} detalhe="Considera somente categorias com orçamento." alerta={resumo.saldo !== null && resumo.saldo < 0n} />

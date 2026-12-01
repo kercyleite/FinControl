@@ -49,7 +49,6 @@ function GestaoCategorias({ userId }) {
           {consulta.isSuccess && <p className="text-sm tabular-nums text-fin-secundario">{categorias.length} {categorias.length === 1 ? 'categoria' : 'categorias'}</p>}
         </div>
         {consulta.isFetching && !consulta.isPending && <p role="status" className="text-sm text-fin-secundario">Atualizando lista…</p>}
-        {consulta.isPaused && consulta.isPending && <p role="status" className="text-sm text-fin-secundario">Aguardando conexão…</p>}
         <EstadoDados estado={estado} tituloVazio="Nenhuma categoria cadastrada"
           descricaoVazio="Use o formulário para criar sua primeira categoria."
           mensagemErro="Não foi possível carregar suas categorias. Verifique a conexão e tente novamente."

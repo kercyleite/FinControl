@@ -2,36 +2,37 @@
 
 Projeto individual da disciplina Desenvolvimento Front-end — Sistemas de Informação.
 
-**Status:** Etapa 0 — documentação inicial, sujeita à validação do professor. Ainda não há aplicação executável, banco criado, repositório remoto ou deploy.
+Status: funcionalidades implementadas até a Etapa 9, validadas pelo aluno. Etapa 10: revisão manual e polimento preparados; validação no navegador, build e Impeccable pendentes nesta entrega. GitHub e Vercel ficam para a Etapa 12.
 
-## Objetivo
+## Objetivo e perfis
 
-Registrar despesas pessoais por categoria, planejar orçamentos mensais e acompanhar limites. O admin consulta somente indicadores agregados da plataforma.
+Usuário comum cadastra categorias, gerencia despesas e orçamentos e acompanha indicadores mensais. Administrador consulta somente contagens gerais, sem acesso a dados financeiros individuais. Quatro tabelas próprias, Supabase Auth e RLS.
 
 ## Stack
 
-React + Vite + JavaScript, Tailwind CSS v4 via @tailwindcss/vite, React Router DOM, TanStack Query, Supabase (Auth, PostgreSQL, RLS e supabase-js), Git/GitHub e Vercel. Ambiente dos alunos: Windows, terminal PowerShell do VS Code.
+React + Vite + JavaScript, Tailwind v4 via @tailwindcss/vite, React Router DOM, TanStack Query, Supabase Auth/PostgreSQL/RLS, Git/GitHub e Vercel. Sem backend próprio, axios, Redux ou biblioteca de componentes prontos.
 
 ## Documentação (ler antes de codificar)
 
-- [Visão](docs/visao.md)
-- [Funcionalidades](specs/funcionalidades.md)
-- [Modelo de dados](specs/modelo-dados.md)
-- [Matriz de permissões](specs/permissoes.md)
-- [Telas e rotas](specs/telas-rotas.md)
-- [Arquitetura e cronograma](docs/arquitetura.md)
-- [Direção visual](docs/design.md)
+- [Visão](docs/visao.md) e [arquitetura](docs/arquitetura.md)
+- [Funcionalidades](specs/funcionalidades.md), [modelo de dados](specs/modelo-dados.md), [permissões](specs/permissoes.md), [telas e rotas](specs/telas-rotas.md)
+- [Direção visual](docs/design.md) e [auditoria manual da etapa 10](docs/etapa10-qualidade.md)
+- [Guia do banco](database/GUIA.md)
 
-## Como revisar esta etapa
+## Executar localmente (Windows / PowerShell)
 
-Extraia o ZIP, abra a pasta FinControl no VS Code e confira os documentos. No terminal PowerShell, use `Get-ChildItem docs,specs` e `Get-Content specs/permissoes.md -Encoding UTF8` para verificar os arquivos. Não há npm install nem execução de SQL nesta etapa.
+Configure um projeto Supabase novo conforme database/GUIA.md e execute schema.sql somente uma vez, antes de cadastrar usuários. Se já configurado, não repita. Configure somente Project URL e Publishable key em frontend/.env (modelo .env.example). Nunca coloque service_role, senha do banco ou chave secret no frontend. Confirmação de e-mail desativada apenas para testes de aula; reavaliar em produção.
 
-Se ainda não houver repositório Git na pasta, use `git init`. Em seguida, `git status`, `git add README.md .gitignore docs specs`, `git diff --cached` e `git commit -m "docs: define escopo e arquitetura do FinControl"`. Se já houver repositório, pule git init. O commit é uma sugestão, não foi executado no seu computador. Git não registra diretórios vazios.
+Instale Node.js compatível (24 LTS recomendado), Git e dependências. Com lockfile existente, prefira `npm.cmd ci`; sem lockfile, `npm.cmd install`. Na raiz:
 
-## Decisões a validar
+```powershell
+cd frontend
+node --test
+npm.cmd run dev
+```
 
-Quatro entidades; retirada de formas de pagamento; categorias apenas criar/consultar; CRUD completo de despesas e orçamentos; admin exclusivamente agregado; rotas separadas por perfil; profiles.id compartilhado com auth.users e role protegida; regras de unicidade, datas e categoria ativa; direção visual proposta. Cronograma ajustado à orientação mais recente (segunda base, quarta CRUD/entrega). Todas as propostas de negócio ficam sujeitas à aprovação do professor.
+Abra a URL informada pelo Vite. Após interromper o servidor com Ctrl+C, `npm.cmd run build` e, opcionalmente, `npm.cmd run preview`. Versione package-lock.json, nunca .env, dist ou node_modules.
 
-## Próxima etapa
+## Testes
 
-Após OK, reler docs/ e specs/ e elaborar database/schema.sql comentado para revisão antes da execução no Supabase. Não avançar automaticamente.
+184 testes unitários na Etapa 10; não substituem testes de navegador e RLS real. Use contas comuns distintas e admin promovido manualmente. Consulte database/testes_rls.sql e docs/etapa10-qualidade.md. O professor valida as propostas e a entrega final.

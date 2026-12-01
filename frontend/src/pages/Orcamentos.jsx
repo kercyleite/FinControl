@@ -36,6 +36,7 @@ function GestaoOrcamentos({ userId }) {
   const estado = estadoDaConsulta({
     isPending: !houveErro && consultas.some(q => q.isPending),
     isError: houveErro,
+    isPaused: consultas.some(q => q.isPending && q.isPaused),
   }, orcamentos.length === 0)
 
   function tentarNovamente() {
@@ -104,7 +105,6 @@ function GestaoOrcamentos({ userId }) {
         {erroExclusao && <p role="alert" className="text-sm font-medium text-fin-erro">{erroExclusao}</p>}
         {!periodoOk ? <p role="status" className="rounded-lg border border-[#cbd7d1] bg-white p-4 text-sm">Selecione um mês e ano válidos para consultar seus orçamentos.</p> : <>
           {[consulta, consultaDespesas, consultaCategorias].some(q => q.isFetching && !q.isPending) && <p role="status" className="text-sm text-fin-secundario">Atualizando dados…</p>}
-          {[consulta, consultaDespesas, consultaCategorias].some(q => q.isPaused && q.isPending) && <p role="status" className="text-sm text-fin-secundario">Aguardando conexão…</p>}
           <EstadoDados estado={estado} tituloVazio="Nenhum orçamento neste mês" descricaoVazio="Defina um limite por categoria ou selecione outro mês." mensagemErro="Não foi possível carregar os orçamentos, categorias ou despesas. Tente novamente para calcular os valores corretamente." tentarNovamente={tentarNovamente}>
             <ListaOrcamentos orcamentos={orcamentos} categorias={categorias} despesas={despesas} aoEditar={editar} aoExcluir={confirmarExclusao} bloqueado={ocupado} />
           </EstadoDados>

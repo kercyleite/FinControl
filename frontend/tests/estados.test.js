@@ -9,3 +9,7 @@ test('lista vazia exibe orientação', () => assert.equal(estadoDaConsulta(suces
 test('consulta bem-sucedida exibe conteúdo', () => assert.equal(estadoDaConsulta(sucesso), 'sucesso'))
 test('indicador igual a zero é sucesso', () => assert.equal(estadoDaConsulta({ ...sucesso, data: 0 }), 'sucesso'))
 test('atualização em segundo plano preserva conteúdo', () => assert.equal(estadoDaConsulta({ ...sucesso, isFetching: true }), 'sucesso'))
+
+test('consulta pausada sem dados mostra espera de conexão', () => assert.equal(estadoDaConsulta({ isPending: true, isPaused: true }, true), 'pausado'))
+test('consulta pausada com dados mantém conteúdo', () => assert.equal(estadoDaConsulta({ ...sucesso, isPaused: true }), 'sucesso'))
+test('erro tem prioridade sobre pausa', () => assert.equal(estadoDaConsulta({ isPending: true, isPaused: true, isError: true }), 'erro'))

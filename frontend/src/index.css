@@ -17,3 +17,24 @@
   :focus-visible { outline: 2px solid #146b53; outline-offset: 3px; }
   ::selection { background: #d5e9df; color: #172b26; }
 }
+
+/* Ações compartilhadas: os componentes preservam props, eventos e estado. */
+@layer components {
+  .acao-primaria, .acao-secundaria, .acao-perigo {
+    @apply inline-flex min-h-11 max-w-full items-center justify-center rounded-md px-4 py-2 text-center font-semibold;
+  }
+  .acao-primaria { @apply bg-fin-primaria text-white; }
+  .acao-primaria:hover:not(:disabled) { background: #10523f; }
+  .acao-secundaria { @apply border border-[#788b82] bg-white text-fin-primaria; }
+  .acao-secundaria:hover:not(:disabled) { background: #edf3ef; }
+  .acao-perigo { @apply border border-[#a12626] bg-white text-fin-erro; }
+  .acao-perigo:hover:not(:disabled) { background: #fff3f3; }
+  .acao-primaria:disabled, .acao-secundaria:disabled, .acao-perigo:disabled {
+    @apply cursor-not-allowed border-transparent bg-[#e6ebe7] text-fin-secundario;
+  }
+}
+@layer base {
+  input, select, textarea { min-width: 0; max-width: 100%; }
+  button { overflow-wrap: anywhere; }
+  button:not(:disabled) { cursor: pointer; }
+}

@@ -15,7 +15,8 @@ export default function Admin() {
   const estado = estadoDaConsulta(consulta)
   const semRegistros = consulta.data && indicadores.every(([campo]) => consulta.data[campo] === 0n)
   return <section aria-labelledby="titulo-pagina" className="space-y-6">
-    <CabecalhoPagina titulo="Indicadores gerais" descricao="Acompanhe a utilização da plataforma sem consultar informações financeiras individuais." acao={<button type="button" disabled={consulta.isFetching} onClick={() => consulta.refetch()} className="min-h-11 rounded-md border border-[#788b82] bg-white px-4 py-2 font-semibold text-fin-primaria hover:bg-[#edf3ef] disabled:opacity-60">{consulta.isFetching ? 'Atualizando…' : 'Atualizar indicadores'}</button>} />
+    <CabecalhoPagina titulo="Indicadores gerais" descricao="Acompanhe a utilização da plataforma sem consultar informações financeiras individuais." acao={<button type="button" disabled={consulta.isFetching} onClick={() => consulta.refetch()} className="acao-secundaria">{consulta.isFetching ? 'Atualizando…' : 'Atualizar indicadores'}</button>} />
+    {estado === 'sucesso' && consulta.isPaused && <p role="status" className="text-sm text-fin-atencao">Sem conexão para atualizar. Exibindo as últimas contagens consultadas.</p>}
     <EstadoDados estado={estado} mensagemErro="Não foi possível consultar os indicadores administrativos." tentarNovamente={() => consulta.refetch()}>
       {consulta.data && <section aria-labelledby="contagens" className="space-y-4">
         <h2 id="contagens" className="text-lg font-semibold">Utilização do FinControl</h2>

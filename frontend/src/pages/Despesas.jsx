@@ -105,7 +105,6 @@ function GestaoDespesas({ userId }) {
           <p className="mt-1 text-sm text-fin-secundario">{despesas.length} {despesas.length === 1 ? 'lançamento' : 'lançamentos'}</p>
         </div>}
         {consulta.isFetching && !consulta.isPending && <p role="status" className="text-sm text-fin-secundario">Atualizando lista…</p>}
-        {consulta.isPaused && consulta.isPending && <p role="status" className="text-sm text-fin-secundario">Aguardando conexão…</p>}
         {excluir.isPending && <p role="status" className="text-sm text-fin-secundario">{excluir.isPaused ? 'Aguardando conexão…' : 'Excluindo despesa…'}</p>}
         {erroExclusao && <p role="alert" className="text-sm font-medium text-fin-erro">{erroExclusao}</p>}
         <EstadoDados estado={estado} tituloVazio="Nenhuma despesa encontrada" descricaoVazio="Cadastre uma despesa ou altere os filtros para consultar outros lançamentos." mensagemErro="Não foi possível carregar suas despesas. Verifique a conexão e tente novamente." tentarNovamente={() => consulta.refetch()}>

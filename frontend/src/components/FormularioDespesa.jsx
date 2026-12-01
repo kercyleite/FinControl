@@ -58,8 +58,8 @@ export default function FormularioDespesa({ despesa, categorias, enviando, pausa
       <Campo id="despesa-data" name="data_despesa" label="Data da despesa" type="date" min="0001-01-01" max="9999-12-31" required value={formulario.data_despesa} onChange={alterar} disabled={enviando} />
       {(erroLocal || erro) && <p role="alert" className="wrap-anywhere text-sm font-medium text-fin-erro">{erroLocal || erro}</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={enviando || semCategoria} className="min-h-12 flex-1 rounded-md bg-fin-primaria px-4 py-2 font-semibold text-white hover:bg-[#10523f] disabled:cursor-not-allowed disabled:opacity-70">{pausado ? 'Aguardando conexão…' : enviando ? 'Salvando…' : despesa ? 'Salvar alterações' : 'Cadastrar despesa'}</button>
-        {despesa && <button type="button" onClick={aoCancelar} disabled={enviando} className="min-h-12 rounded-md border border-[#788b82] px-4 py-2 font-medium disabled:opacity-60">Cancelar</button>}
+        <button type="submit" disabled={enviando || semCategoria} className="acao-primaria min-h-12 flex-1">{pausado ? 'Aguardando conexão…' : enviando ? 'Salvando…' : despesa ? 'Salvar alterações' : 'Cadastrar despesa'}</button>
+        {despesa && <button type="button" onClick={aoCancelar} disabled={enviando} className="acao-secundaria min-h-12">Cancelar</button>}
       </div>
     </form>
   </section>

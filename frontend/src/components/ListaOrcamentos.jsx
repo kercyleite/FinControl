@@ -33,8 +33,8 @@ export default function ListaOrcamentos({ orcamentos, categorias, despesas, aoEd
         <div><h3 className="wrap-anywhere text-lg font-semibold">{nome}</h3><p className="text-sm text-fin-secundario">{meses[o.mes - 1]} / {o.ano}</p></div>
         <ProgressoOrcamento uso={uso} nome={nome} />
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={bloqueado} onClick={() => aoEditar(o)} aria-label={`Editar orçamento de ${nome}`} className="min-h-11 rounded-md border border-[#788b82] px-3 py-2 text-sm font-medium text-fin-primaria hover:bg-[#edf3ef] disabled:opacity-60">Editar</button>
-          <button type="button" disabled={bloqueado} onClick={() => aoExcluir(o)} aria-label={`Excluir orçamento de ${nome}`} className="min-h-11 rounded-md border border-[#dfb9b9] px-3 py-2 text-sm font-medium text-fin-erro hover:bg-[#fff3f3] disabled:opacity-60">Excluir</button>
+          <button type="button" disabled={bloqueado} onClick={() => aoEditar(o)} aria-label={`Editar orçamento de ${nome}`} className="acao-secundaria text-sm">Editar</button>
+          <button type="button" disabled={bloqueado} onClick={() => aoExcluir(o)} aria-label={`Excluir orçamento de ${nome}`} className="acao-perigo text-sm">Excluir</button>
         </div>
       </li>
     })}

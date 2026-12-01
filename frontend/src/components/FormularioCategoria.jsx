@@ -35,17 +35,17 @@ export default function FormularioCategoria({ aoCadastrar, enviando, pausado, er
     <p className="mt-2 text-sm leading-relaxed text-fin-secundario">Dê um nome ao tipo de gasto que você quer acompanhar.</p>
     <form onSubmit={enviar} className="mt-6 space-y-4" aria-busy={enviando}>
       <Campo id="categoria-nome" label="Nome (obrigatório)" type="text" required
-        value={nome} disabled={enviando} onChange={evento => setNome(evento.target.value)}
+        value={nome} disabled={enviando} onChange={evento => { setNome(evento.target.value); setErroLocal(''); limparFeedback() }}
         ajuda="Até 80 caracteres. Ex.: Alimentação." />
       <div className="space-y-2">
         <label htmlFor="categoria-descricao" className="block text-sm font-semibold">Descrição (opcional)</label>
         <textarea id="categoria-descricao" rows={3} value={descricao} disabled={enviando}
-          onChange={evento => setDescricao(evento.target.value)}
+          onChange={evento => { setDescricao(evento.target.value); setErroLocal(''); limparFeedback() }}
           className="min-h-24 w-full resize-y rounded-md border border-[#788b82] bg-white px-3 py-2 text-base text-fin-texto disabled:bg-[#e6ebe7]" />
       </div>
       {(erroLocal || erro) && <p role="alert" className="wrap-anywhere text-sm font-medium text-fin-erro">{erroLocal || erro}</p>}
       <MensagemSucesso>{sucesso}</MensagemSucesso>
-      <button type="submit" disabled={enviando} className="min-h-12 w-full rounded-md bg-fin-primaria px-4 py-2.5 font-semibold text-white hover:bg-[#10523f] disabled:cursor-not-allowed disabled:opacity-70">
+      <button type="submit" disabled={enviando} className="acao-primaria min-h-12 w-full">
         {pausado ? 'Aguardando conexão…' : enviando ? 'Cadastrando…' : 'Cadastrar categoria'}
       </button>
     </form>

@@ -39,3 +39,7 @@ test('erro tem prioridade sobre carregamento', () => assert.equal(estadoPainel([
 test('carregamento de uma fonte impede cálculo', () => assert.equal(estadoPainel([{}, {isPending: true}]), 'loading'))
 test('estado vazio explícito', () => assert.equal(estadoPainel([{}], true), 'vazio'))
 test('estado de sucesso', () => assert.equal(estadoPainel([{}, {}]), 'sucesso'))
+
+test('painel aguarda conexão se uma fonte pendente estiver pausada', () => assert.equal(estadoPainel([{}, {isPending: true, isPaused: true}]), 'pausado'))
+test('painel mantém dados de consultas concluídas durante pausa', () => assert.equal(estadoPainel([{}, {isPending: false, isPaused: true}]), 'sucesso'))
+test('painel prioriza erro mesmo quando outra fonte estiver pausada', () => assert.equal(estadoPainel([{isError: true}, {isPending: true, isPaused: true}]), 'erro'))

@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext.jsx'
 import BotaoSair from './BotaoSair.jsx'
 import Icone from './Icone.jsx'
@@ -14,10 +15,16 @@ const linksAdmin = [{ destino: '/admin', nome: 'Indicadores', icone: 'indicadore
 // Context + Router: o layout é compartilhado; Outlet troca somente a página.
 export default function Layout() {
   const { perfil } = useAuth()
+  const { pathname } = useLocation()
+  const conteudo = useRef(null)
+  // Router + useEffect: a navegação por teclado começa na nova página.
+  useEffect(() => {
+    conteudo.current?.focus()
+  }, [pathname])
   const admin = perfil.role === 'admin'
   const links = admin ? linksAdmin : linksUsuario
 
-  return <div className="min-h-dvh bg-fin-fundo text-fin-texto lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+  return <div className="min-h-dvh bg-fin-fundo text-fin-texto lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]">
     <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:p-3 focus:text-fin-texto">Pular para o conteúdo</a>
     <aside className="bg-fin-texto px-4 py-4 text-white sm:px-6 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:px-5 lg:py-8">
       <div className="flex items-center gap-3">
@@ -38,7 +45,7 @@ export default function Layout() {
     </aside>
     <div className="min-w-0">
       <header className="border-b border-[#cbd7d1] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8 lg:px-10">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium text-fin-secundario">{admin ? 'Administrador' : 'Minha conta'}</p>
             <p className="wrap-anywhere text-base font-semibold">{perfil.nome}</p>
@@ -46,7 +53,7 @@ export default function Layout() {
           <BotaoSair />
         </div>
       </header>
-      <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-6xl min-w-0 px-4 py-7 sm:px-8 sm:py-10 lg:px-10">
+      <main ref={conteudo} id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-7xl min-w-0 px-4 py-7 sm:px-8 sm:py-10 lg:px-10">
         <Outlet />
       </main>
     </div>

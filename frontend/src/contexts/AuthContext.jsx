@@ -62,6 +62,7 @@ export function AuthProvider({ children }) {
   return (
     <AuthContext.Provider value={{
       sessao, perfil, carregando, erro, tentarNovamente,
+      pausado: Boolean(id && consultaPerfil.isPending && consultaPerfil.isPaused),
       entrar: auth.entrar, cadastrar: auth.cadastrar, sair: auth.sair,
     }}>
       {children}
