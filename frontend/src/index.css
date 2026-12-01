@@ -1,0 +1,12 @@
+/* Tailwind v4: não precisa de tailwind.config.js nem de PostCSS separado. */
+@import "tailwindcss";
+
+/* Cores da direção visual registrada em docs/design.md. */
+@theme {
+  --color-fin-fundo: #f5f7f4;
+  --color-fin-texto: #172b26;
+  --color-fin-secundario: #465b54;
+  --color-fin-primaria: #146b53;
+  --color-fin-erro: #a12626;
+  --color-fin-atencao: #85520a;
+}
