@@ -31,3 +31,9 @@ Desktop: navegação lateral ou cabeçalho compacto, conteúdo com largura legí
 Antes de criar a primeira tela, no terminal do VS Code, instalar a skill conforme orientação da disciplina: `npx skills add https://github.com/pbakaus/impeccable --skill impeccable`. Localizar e ler o SKILL.md instalado, executar o setup que estiver documentado e registrar versão/comandos realmente disponíveis. Usar a skill na criação e revisão de cada tela e na auditoria final. Não presumir comandos ou afirmar que a revisão aconteceu antes de executá-la.
 
 Checklist visual: celular e desktop, contraste, foco, labels, estados de dados, confirmação de exclusão, consistência de espaçamento e ausência de elementos genéricos desnecessários.
+
+## Etapa 3 — direção das telas de autenticação
+
+Login, cadastro e sessão de teste adotam modo Operate (tarefas diretas). Desktop: painel de identidade verde, formulário claro com largura legível, ação primária abaixo dos campos. Celular: marca em faixa compacta, formulário de uma coluna sem o texto promocional lateral. Controles nativos, feedback próximo ao formulário, sem imagens decorativas ou efeitos gratuitos. Reutilizar AuthLayout, Campo e FormularioAuth; identidade preservada nas próximas telas.
+
+Revisão estática manual: labels e autocomplete, senha mascarada por padrão com opção de exibição, estado de envio que desabilita o formulário, mensagens com role alert/status, foco, contraste da paleta e quebra de e-mail longo. Setup do Impeccable não executado (instalação expirou); consultadas instruções públicas da versão 4.12.1. Revisão em navegador e comandos da skill instalada ainda precisam ser realizados. Veja docs/etapa3-auth.md.

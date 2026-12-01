@@ -1,44 +1,28 @@
-import { useState } from 'react'
-import { verificarConfiguracao } from './services/configuracaoService.js'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth } from './contexts/AuthContext.jsx'
+import AuthLayout from './components/AuthLayout.jsx'
+import BotaoSair from './components/BotaoSair.jsx'
+import Login from './pages/Login.jsx'
+import Cadastro from './pages/Cadastro.jsx'
+import SessaoTeste from './pages/SessaoTeste.jsx'
 
-// Componente técnico temporário, apenas para validar a instalação.
-// Não é uma tela de negócio; será substituído nas próximas etapas.
 export default function App() {
-  // State: guarda o resultado do diagnóstico e provoca nova renderização.
-  const [resultado, setResultado] = useState(null)
+  const { sessao, perfil, carregando, erro, tentarNovamente } = useAuth()
+  // Antes de renderizar páginas, esperamos a sessão e o perfil.
+  if (carregando) return <AuthLayout titulo="Carregando sua conta" descricao="Verificando a sessão e o perfil."><p role="status" className="text-fin-secundario">Carregando…</p></AuthLayout>
+  if (erro || (sessao && !perfil)) return <AuthLayout titulo="Não foi possível carregar a conta" descricao="Confira a conexão e a configuração do Supabase.">
+    <p role="alert" className="mb-5 text-fin-erro">{erro?.message || 'Perfil não encontrado.'}</p>
+    <div className="flex flex-wrap gap-3">
+      <button type="button" onClick={tentarNovamente} className="min-h-12 rounded-md bg-fin-primaria px-4 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fin-primaria">Tentar novamente</button>
+      {sessao && <BotaoSair />}
+    </div>
+  </AuthLayout>
 
-  function testar() {
-    try {
-      verificarConfiguracao()
-      setResultado({ ok: true, mensagem: 'Cliente Supabase inicializado. A conexão remota ainda precisa ser testada.' })
-    } catch (error) {
-      setResultado({ ok: false, mensagem: error.message })
-    }
-  }
-
-  return (
-    <main className="min-h-screen bg-fin-fundo px-6 py-16 text-fin-texto sm:py-24">
-      <section className="mx-auto max-w-xl space-y-5" aria-labelledby="titulo">
-        <p className="text-sm font-semibold text-fin-primaria">FinControl · Etapa 2</p>
-        <h1 id="titulo" className="text-3xl font-bold tracking-tight sm:text-4xl">Frontend inicial</h1>
-        <p className="leading-relaxed text-fin-secundario">
-          React, Vite e Tailwind CSS estão carregados. Confira a configuração local do Supabase.
-        </p>
-        <button type="button" onClick={testar}
-          className="rounded-md bg-fin-primaria px-5 py-3 font-semibold text-white hover:bg-[#105640] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fin-primaria">
-          Verificar configuração
-        </button>
-        {/* Renderização condicional: resultado aparece depois do clique. */}
-        <div role="status" aria-live="polite">
-          {resultado && (
-            <p className={`rounded-md border bg-white p-4 ${resultado.ok ? 'border-fin-primaria text-fin-primaria' : 'border-fin-erro text-fin-erro'}`}>
-              <strong>{resultado.ok ? 'Sucesso local: ' : 'Erro de configuração: '}</strong>
-              {resultado.mensagem}
-            </p>
-          )}
-        </div>
-        <p className="text-sm text-fin-secundario">Diagnóstico temporário. Login, rotas e dados serão implementados nas próximas etapas.</p>
-      </section>
-    </main>
-  )
+  // Navegação mínima para testar Auth. Guards e 404 definitivos chegam na etapa 4.
+  return <Routes>
+    <Route path="/login" element={sessao ? <Navigate to="/" replace /> : <Login />} />
+    <Route path="/cadastro" element={sessao ? <Navigate to="/" replace /> : <Cadastro />} />
+    <Route path="/" element={sessao ? <SessaoTeste /> : <Navigate to="/login" replace />} />
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </Routes>
 }
