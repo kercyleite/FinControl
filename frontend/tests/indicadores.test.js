@@ -1,0 +1,41 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { resumirMes, percentualBarra, validarIndicadoresAdmin, estadoPainel } from '../src/services/indicadores.js'
+
+const userId = 'a', periodo = '2026-12'
+const categoria = (id, nome, user_id = userId) => ({ id_categoria_despesa: id, nome, user_id })
+const despesa = (id, valor, data_despesa = '2026-12-01', user_id = userId) => ({ id_categoria_despesa: id, valor, data_despesa, user_id })
+const orcamento = (id, valor_limite, mes = 12, ano = 2026, user_id = userId) => ({ id_orcamento: id, id_categoria_despesa: id, valor_limite, mes, ano, user_id })
+const base = { userId, periodo, categorias: [categoria('x', 'Alimentação'), categoria('y', 'Transporte'), categoria('z', 'Educação')], despesas: [despesa('x', '200'), despesa('y', '150'), despesa('z', '350')], orcamentos: [orcamento('x', '600'), orcamento('y', '100')] }
+const resumo = (alteracoes = {}) => resumirMes({ ...base, ...alteracoes })
+
+test('total inclui despesas sem orçamento', () => assert.equal(resumo().totalDespesas, 70000n))
+test('total dos limites', () => assert.equal(resumo().totalLimites, 70000n))
+test('gasto nas categorias planejadas', () => assert.equal(resumo().gastoComLimite, 35000n))
+test('gasto sem orçamento', () => assert.equal(resumo().gastoSemLimite, 35000n))
+test('saldo exclui despesas sem limite', () => assert.equal(resumo().saldo, 35000n))
+test('alerta individual mesmo com saldo global positivo', () => assert.equal(resumo().ultrapassados, 1))
+test('distribuição em ordem decrescente', () => assert.deepEqual(resumo().distribuicao.map(a => a.id), ['z', 'x', 'y']))
+test('categoria sem limite aparece explicitamente', () => assert.equal(resumo().distribuicao[0].comLimite, false))
+test('exclui gastos de outra conta', () => assert.equal(resumo({ despesas: [...base.despesas, despesa('x', '999', '2026-12-01', 'b')] }).totalDespesas, 70000n))
+test('exclui gastos de outro mês', () => assert.equal(resumo({ despesas: [...base.despesas, despesa('x', '999', '2026-11-30')] }).totalDespesas, 70000n))
+test('exclui limites de outra conta e período', () => assert.equal(resumo({ orcamentos: [...base.orcamentos, orcamento('z', '999', 12, 2026, 'b'), orcamento('z', '999', 1, 2027)] }).totalLimites, 70000n))
+test('sem orçamento: saldo indisponível, não zero', () => { const r = resumo({ orcamentos: [] }); assert.equal(r.saldo, null); assert.equal(r.gastoSemLimite, 70000n) })
+test('sem despesas: limite disponível', () => assert.equal(resumo({ despesas: [] }).saldo, 70000n))
+test('sem dados: totais zero e saldo nulo', () => { const r = resumo({ despesas: [], orcamentos: [] }); assert.equal(r.totalDespesas, 0n); assert.equal(r.totalLimites, 0n); assert.equal(r.saldo, null) })
+test('saldo negativo', () => assert.equal(resumo({ orcamentos: [orcamento('x', '100')] }).saldo, -10000n))
+test('centavos exatos', () => assert.equal(resumo({ despesas: [despesa('x','0.10'), despesa('x','0.20')] }).totalDespesas, 30n))
+test('categoria ausente não elimina gasto', () => assert.equal(resumo({ categorias: [] }).totalDespesas, 70000n))
+test('nomes de outra conta não são utilizados', () => assert.equal(resumo({ categorias: [categoria('z','Privado','b')] }).distribuicao[0].nome, 'Categoria não disponível'))
+test('período inválido rejeitado', () => assert.throws(() => resumo({ periodo: '2026-13' })))
+test('conta ausente rejeitada', () => assert.throws(() => resumo({ userId: '' })))
+test('percentual com arredondamento', () => assert.equal(percentualBarra(1n, 3n), 33.3))
+test('percentual sem gasto', () => assert.equal(percentualBarra(0n, 0n), 0))
+test('contagens zero válidas', () => assert.deepEqual(validarIndicadoresAdmin({ total_usuarios: 0, total_despesas: 0, total_orcamentos: 0 }), { total_usuarios: 0n, total_despesas: 0n, total_orcamentos: 0n }))
+test('contagem textual e grande preservada', () => assert.equal(validarIndicadoresAdmin({ total_usuarios: '9007199254740993', total_despesas: 1, total_orcamentos: 2 }).total_usuarios, 9007199254740993n))
+for (const valor of [null, undefined, -1, 1.2, 'abc', Number.MAX_SAFE_INTEGER + 1, true]) test(`contagem inválida: ${valor}`, () => assert.throws(() => validarIndicadoresAdmin({ total_usuarios: valor, total_despesas: 0, total_orcamentos: 0 })))
+test('resposta administrativa ausente rejeitada', () => assert.throws(() => validarIndicadoresAdmin(null)))
+test('erro tem prioridade sobre carregamento', () => assert.equal(estadoPainel([{isPending: true}, {isError: true}]), 'erro'))
+test('carregamento de uma fonte impede cálculo', () => assert.equal(estadoPainel([{}, {isPending: true}]), 'loading'))
+test('estado vazio explícito', () => assert.equal(estadoPainel([{}], true), 'vazio'))
+test('estado de sucesso', () => assert.equal(estadoPainel([{}, {}]), 'sucesso'))

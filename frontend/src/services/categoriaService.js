@@ -9,12 +9,19 @@ export const chaveCategorias = userId => ['categorias', userId]
 export async function listarCategorias(userId, signal) {
   if (!userId) throw new Error('Sessão inválida.')
   // O filtro ajuda a consulta; o RLS é a verdadeira proteção dos dados.
-  let consulta = obterSupabase().from('categorias_despesas')
-    .select(campos).eq('user_id', userId).order('nome').order('id_categoria_despesa')
-  if (signal) consulta = consulta.abortSignal(signal)
-  const { data, error } = await consulta
-  if (error) throw error
-  return data
+  const registros = []
+  // Paginar também categorias: o painel não deve perder nomes além do limite da API.
+  for (let inicio = 0; ; ) {
+    let consulta = obterSupabase().from('categorias_despesas')
+      .select(campos, { count: 'exact' }).eq('user_id', userId)
+      .order('nome').order('id_categoria_despesa').range(inicio, inicio + 499)
+    if (signal) consulta = consulta.abortSignal(signal)
+    const { data, error, count } = await consulta
+    if (error) throw error
+    registros.push(...data)
+    inicio += data.length
+    if (!data.length || (count !== null && inicio >= count)) return registros
+  }
 }
 
 export async function cadastrarCategoria(userId, formulario) {
