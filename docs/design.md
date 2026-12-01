@@ -77,3 +77,7 @@ Mantida a direção Operate e a paleta. Ações primárias, secundárias e destr
 Revisão manual estática de login, cadastro, 404, estados de autenticação, painel, categorias, despesas, orçamentos, admin e layout. Contraste calculado dos pares principais: texto/fundo 13,83:1; secundário/branco 7,28:1; branco/primária 6,45:1; erro/branco 7,45:1; atenção/branco 6,54:1; borda de campo/branco 3,61:1. Isso não certifica conformidade WCAG da interface completa. Testar o resultado renderizado e foco real no Windows.
 
 Impeccable: tentativa offline falhou com ENOTCACHED; npm ping falhou com EAI_AGAIN (DNS). Referências públicas do SKILL.md e audit consultadas, mas não há instalação local ou setup executado. Não declarar auditoria da skill concluída. Ver roteiro docs/etapa10-qualidade.md para finalizar com agente compatível e navegador. 184 testes unitários passaram; build, integração e auditoria renderizada pendentes nesta entrega.
+
+## Etapa 11.1 — feedback de cadastro
+
+Manter o layout de autenticação existente (modo Operate). Lista de cinco requisitos abaixo da senha: comprimento e quatro grupos de caracteres. O estado é indicado por símbolo e texto para leitor de tela, não apenas cor; `aria-describedby` associa a lista ao input. Exibir instrução sobre e-mail real; preservar campos em falha e desabilitar durante envio. Login não recebe regras novas de cadastro. Revisão manual estática baseada no SKILL.md público; tentativa offline de instalação da skill retornou ENOTCACHED. Sem execução do launcher, auditoria automatizada ou revisão em navegador neste ambiente.
