@@ -1,28 +1,38 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { useAuth } from './contexts/AuthContext.jsx'
-import AuthLayout from './components/AuthLayout.jsx'
-import BotaoSair from './components/BotaoSair.jsx'
+import { Route, Routes } from 'react-router-dom'
+import ControleAcesso from './routes/ControleAcesso.jsx'
+import RotaPrivada from './routes/RotaPrivada.jsx'
+import RotaAdmin from './routes/RotaAdmin.jsx'
+import RotaUsuario from './routes/RotaUsuario.jsx'
+import Layout from './components/Layout.jsx'
+import PaginaProvisoria from './components/PaginaProvisoria.jsx'
 import Login from './pages/Login.jsx'
 import Cadastro from './pages/Cadastro.jsx'
-import SessaoTeste from './pages/SessaoTeste.jsx'
+import Painel from './pages/Painel.jsx'
+import Admin from './pages/Admin.jsx'
+import NaoEncontrada from './pages/NaoEncontrada.jsx'
 
 export default function App() {
-  const { sessao, perfil, carregando, erro, tentarNovamente } = useAuth()
-  // Antes de renderizar páginas, esperamos a sessão e o perfil.
-  if (carregando) return <AuthLayout titulo="Carregando sua conta" descricao="Verificando a sessão e o perfil."><p role="status" className="text-fin-secundario">Carregando…</p></AuthLayout>
-  if (erro || (sessao && !perfil)) return <AuthLayout titulo="Não foi possível carregar a conta" descricao="Confira a conexão e a configuração do Supabase.">
-    <p role="alert" className="mb-5 text-fin-erro">{erro?.message || 'Perfil não encontrado.'}</p>
-    <div className="flex flex-wrap gap-3">
-      <button type="button" onClick={tentarNovamente} className="min-h-12 rounded-md bg-fin-primaria px-4 py-2 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fin-primaria">Tentar novamente</button>
-      {sessao && <BotaoSair />}
-    </div>
-  </AuthLayout>
-
-  // Navegação mínima para testar Auth. Guards e 404 definitivos chegam na etapa 4.
+  // Router: os grupos de rotas compartilham guards e layout através de Outlet.
+  // RLS continua sendo a proteção dos dados, mesmo fora desta interface.
   return <Routes>
-    <Route path="/login" element={sessao ? <Navigate to="/" replace /> : <Login />} />
-    <Route path="/cadastro" element={sessao ? <Navigate to="/" replace /> : <Cadastro />} />
-    <Route path="/" element={sessao ? <SessaoTeste /> : <Navigate to="/login" replace />} />
-    <Route path="*" element={<Navigate to="/" replace />} />
+    <Route path="/" element={<ControleAcesso tipo="inicio" />} />
+    <Route element={<ControleAcesso tipo="publica" />}>
+      <Route path="login" element={<Login />} />
+      <Route path="cadastro" element={<Cadastro />} />
+    </Route>
+    <Route element={<RotaPrivada />}>
+      <Route element={<Layout />}>
+        <Route element={<RotaUsuario />}>
+          <Route path="painel" element={<Painel />} />
+          <Route path="categorias" element={<PaginaProvisoria titulo="Categorias" descricao="Organize seus gastos por categoria.">Cadastro e consulta serão implementados na etapa 6.</PaginaProvisoria>} />
+          <Route path="despesas" element={<PaginaProvisoria titulo="Despesas" descricao="Registre e acompanhe seus gastos.">O cadastro, a consulta, a edição e a exclusão serão implementados na etapa 7.</PaginaProvisoria>} />
+          <Route path="orcamentos" element={<PaginaProvisoria titulo="Orçamentos" descricao="Planeje limites mensais por categoria.">O gerenciamento de orçamentos será implementado na etapa 8.</PaginaProvisoria>} />
+        </Route>
+        <Route element={<RotaAdmin />}>
+          <Route path="admin" element={<Admin />} />
+        </Route>
+      </Route>
+    </Route>
+    <Route path="*" element={<NaoEncontrada />} />
   </Routes>
 }
