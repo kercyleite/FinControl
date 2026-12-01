@@ -31,7 +31,7 @@ export default function Painel() {
     </section>
     <section aria-labelledby="atalhos" className="mt-8">
       <h2 id="atalhos" className="text-lg font-semibold">Organize suas finanças</h2>
-      <p className="mt-1 text-sm text-fin-secundario">Cadastre suas categorias e registre suas despesas. Os orçamentos serão disponibilizados na próxima etapa.</p>
+      <p className="mt-1 text-sm text-fin-secundario">Cadastre suas categorias, registre despesas e acompanhe seus limites mensais.</p>
       <div className="mt-3 divide-y divide-[#cbd7d1] rounded-lg border border-[#cbd7d1] bg-white">
         {atalhos.map(item => <Link key={item.destino} to={item.destino} className="flex min-h-16 items-center gap-3 px-4 py-4 hover:bg-[#edf3ef] sm:px-6">
           <Icone nome={item.icone} className="size-6 text-fin-primaria" />

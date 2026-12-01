@@ -4,12 +4,12 @@ import RotaPrivada from './routes/RotaPrivada.jsx'
 import RotaAdmin from './routes/RotaAdmin.jsx'
 import RotaUsuario from './routes/RotaUsuario.jsx'
 import Layout from './components/Layout.jsx'
-import PaginaProvisoria from './components/PaginaProvisoria.jsx'
 import Login from './pages/Login.jsx'
 import Cadastro from './pages/Cadastro.jsx'
 import Painel from './pages/Painel.jsx'
 import Categorias from './pages/Categorias.jsx'
 import Despesas from './pages/Despesas.jsx'
+import Orcamentos from './pages/Orcamentos.jsx'
 import Admin from './pages/Admin.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
 
@@ -28,7 +28,7 @@ export default function App() {
           <Route path="painel" element={<Painel />} />
           <Route path="categorias" element={<Categorias />} />
           <Route path="despesas" element={<Despesas />} />
-          <Route path="orcamentos" element={<PaginaProvisoria titulo="Orçamentos" descricao="Planeje limites mensais por categoria.">O gerenciamento de orçamentos será implementado na etapa 8.</PaginaProvisoria>} />
+          <Route path="orcamentos" element={<Orcamentos />} />
         </Route>
         <Route element={<RotaAdmin />}>
           <Route path="admin" element={<Admin />} />
