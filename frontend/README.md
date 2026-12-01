@@ -1,21 +1,20 @@
 # FinControl — Frontend
 
-Leia `../docs/` e `../specs/` antes de alterar o código. React + Vite (JavaScript), Tailwind v4, React Router, TanStack Query e Supabase. Consulte `../README.md` e `../docs/etapa10-qualidade.md` para configuração, revisão e teste.
+Leia `../docs/` e `../specs/` antes de modificar a aplicação. Consulte o [README principal](../README.md), o [guia de publicação](../docs/etapa12-publicacao.md) e as [correções de autenticação](../docs/etapa11.1-auth.md).
 
-No Windows, no terminal PowerShell do VS Code, dentro de frontend:
+## Windows / PowerShell
 
-```powershell
-node -v
-npm.cmd -v
-```
+Dentro de `frontend`, confirme `node -v` (Node.js 24 LTS recomendado; veja engines em package.json). Configure `.env` com base em `.env.example` sem sobrescrever o arquivo existente. Somente URL e Publishable key do Supabase; nunca credenciais administrativas.
 
-Node.js 24 LTS recomendado. Com package-lock.json, use `npm.cmd ci`; sem ele, `npm.cmd install` e versione o lockfile. Configure `.env` a partir de `.env.example` apenas se não existir, com `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` do seu projeto. Nunca use service_role ou chave secret.
+Com `package-lock.json`, use `npm.cmd ci` para instalação limpa e reproduzível; se ausente, use `npm.cmd install` e versione o lockfile.
 
 ```powershell
 node --test
 npm.cmd run dev
 ```
 
-Abra o endereço indicado pelo Vite. Ctrl+C para parar; `npm.cmd run build` para compilar. `npm.cmd run preview` visualiza o build localmente. Em caso de erro no build, não publique.
+Esperado: 239 testes unitários aprovados. Para compilar, pare o servidor e execute `npm.cmd run build`. Use `npm.cmd run preview` para conferir o build. Não publique com falhas bloqueadoras.
 
-A aplicação já possui login/cadastro, rotas por perfil, categorias, CRUDs, dashboards e estados de consulta. A Etapa 10 prepara polimento manual; testes de navegador, build e auditoria Impeccable permanecem a validar. Não é necessário repetir SQL em projeto já configurado. A segurança é garantida por RLS e não por esconder links.
+## Deploy
+
+Vercel usa `frontend` como Root Directory, Vite como preset, `npm run build` e `dist` como saída. A configuração `vercel.json` resolve rotas SPA. Não inclua `.env` ou `dist` no Git. Informe as variáveis no painel da Vercel e configure as URLs autorizadas no Supabase. O ambiente de aula deve conter somente dados fictícios.
